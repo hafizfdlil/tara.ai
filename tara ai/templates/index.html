@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b080c">
+  <title>Tara AI — Your Intelligence, Your Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard" aria-label="Tara AI">
+        <span class="brand-mark">T</span>
+        <span class="brand-name">TARA <b>AI</b></span>
+      </a>
+
+      <nav class="navigation" aria-label="Navigasi utama">
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-page="chat"><span>●</span> Tara Chat</button>
+        <button class="nav-link" data-page="study"><span>✦</span> AI Study</button>
+        <button class="nav-link" data-page="translator"><span>◎</span> Translator</button>
+        <button class="nav-link" data-page="generator"><span>✎</span> Text Generator</button>
+        <button class="nav-link" data-page="daily"><span>▦</span> Daily Assistant</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <strong>TARA AI</strong>
+        <span>Your Intelligence, Your Assistant.</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" aria-label="Buka navigasi">☰</button>
+        <h1 id="page-title">Dashboard</h1>
+        <span class="topbar-note">Your Intelligence, <b>Your Assistant.</b></span>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-dashboard">
+          <div class="hero">
+            <div class="hero-orb"></div>
+            <p class="eyebrow">TARA <span>AI</span> · Your Intelligence, Your Assistant.</p>
+            <h2 id="greeting">Halo! Ada yang bisa dibantu?</h2>
+            <p>Asisten pintar untuk belajar, bertanya, menerjemahkan, menulis, dan mengatur hari dalam satu tempat.</p>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><strong id="chat-count">0</strong><span>Pesan chat sesi ini</span></article>
+            <article class="stat-card"><strong id="task-count">0</strong><span>Kegiatan hari ini</span></article>
+            <article class="stat-card"><strong id="done-count">0</strong><span>Kegiatan selesai</span></article>
+          </div>
+
+          <div class="feature-grid">
+            <button class="feature-card" data-page="chat">
+              <span class="feature-icon">💬</span><strong>Tara Chat</strong><small>Tanya apa saja</small>
+            </button>
+            <button class="feature-card" data-page="study">
+              <span class="feature-icon">🎓</span><strong>AI Study</strong><small>Belajar lebih mudah</small>
+            </button>
+            <button class="feature-card" data-page="translator">
+              <span class="feature-icon">🌐</span><strong>Translator</strong><small>Indonesia ⇄ Inggris</small>
+            </button>
+            <button class="feature-card" data-page="generator">
+              <span class="feature-icon">✍️</span><strong>Text Generator</strong><small>Tulis dengan AI</small>
+            </button>
+            <button class="feature-card" data-page="daily">
+              <span class="feature-icon">🗓️</span><strong>Daily Assistant</strong><small>Jadwal & kegiatan harian</small>
+            </button>
+          </div>
+        </section>
+
+        <section class="page" id="page-chat">
+          <div class="section-heading">
+            <p class="eyebrow">ASISTEN AI</p>
+            <h2>Tara Chat</h2>
+            <p>Mulai percakapan atau tanyakan apa saja.</p>
+          </div>
+          <div class="chat-panel">
+            <div class="messages" id="chat-messages" aria-live="polite">
+              <div class="message assistant-message"><div class="message-bubble">Hai! Aku Tara. Ada yang ingin kamu tanyakan?</div></div>
+            </div>
+            <form class="chat-form" id="chat-form">
+              <input id="chat-input" type="text" placeholder="Tulis pesanmu..." autocomplete="off" required>
+              <button class="primary-button" type="submit">Kirim <span>➤</span></button>
+            </form>
+          </div>
+        </section>
+
+        <section class="page" id="page-study">
+          <div class="section-heading">
+            <p class="eyebrow">BELAJAR BERSAMA TARA</p>
+            <h2>AI Study</h2>
+            <p>Masukkan topik atau pertanyaan, lalu minta Tara menjelaskannya.</p>
+          </div>
+          <div class="tool-panel">
+            <label for="study-input">Topik atau pertanyaan</label>
+            <textarea id="study-input" rows="4" placeholder="Contoh: Jelaskan fotosintesis dengan sederhana"></textarea>
+            <button class="primary-button" id="study-button">Bantu saya belajar <span>✦</span></button>
+            <div class="result-box hidden" id="study-result"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-translator">
+          <div class="section-heading">
+            <p class="eyebrow">TERJEMAHKAN DENGAN MUDAH</p>
+            <h2>Translator</h2>
+            <p>Terjemahkan teks Indonesia dan Inggris dengan bantuan AI.</p>
+          </div>
+          <div class="translator-panel">
+            <div class="language-row">
+              <span id="source-language">Indonesia</span>
+              <button class="swap-button" id="swap-languages" aria-label="Tukar bahasa">⇄</button>
+              <span id="target-language">Inggris</span>
+            </div>
+            <div class="translator-columns">
+              <textarea id="translate-input" placeholder="Masukkan teks di sini..."></textarea>
+              <div class="translation-output" id="translate-output">Hasil terjemahan akan muncul di sini.</div>
+            </div>
+            <button class="primary-button" id="translate-button">Terjemahkan <span>→</span></button>
+          </div>
+        </section>
+
+        <section class="page" id="page-generator">
+          <div class="section-heading">
+            <p class="eyebrow">BANTUAN MENULIS</p>
+            <h2>Text Generator</h2>
+            <p>Buat draft, ide, caption, atau teks lain bersama Tara.</p>
+          </div>
+          <div class="tool-panel">
+            <label for="generator-input">Apa yang ingin kamu tulis?</label>
+            <textarea id="generator-input" rows="4" placeholder="Contoh: Buat caption singkat tentang semangat belajar"></textarea>
+            <button class="primary-button" id="generate-button">Buat teks <span>✦</span></button>
+            <div class="result-box hidden" id="generator-result"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-daily">
+          <div class="section-heading">
+            <p class="eyebrow">ATUR HARI-HARIMU</p>
+            <h2>Daily Assistant</h2>
+            <p>Tambahkan kegiatan. Daftarmu tersimpan di browser ini.</p>
+          </div>
+          <div class="tool-panel">
+            <form class="task-form" id="task-form">
+              <input id="task-input" type="text" placeholder="Contoh: Belajar matematika" required>
+              <button class="primary-button" type="submit">Tambah <span>＋</span></button>
+            </form>
+            <ul class="task-list" id="task-list"></ul>
+            <p class="empty-state" id="empty-tasks">Belum ada kegiatan. Tambahkan kegiatan pertamamu!</p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <span class="footer-brand">TARA <b>AI</b></span>
+        <span>Your Intelligence, Your Assistant.</span>
+        <span>© 2026 TARA AI · Dibuat untuk membantu aktivitas harian</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
